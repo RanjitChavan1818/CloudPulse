@@ -15,3 +15,16 @@ build/
 
 # Test coverage
 coverage/
+
+# Local tools, test output and private key material
+.vite/
+.vitest/
+*.tsbuildinfo
+test-results/
+playwright-report/
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

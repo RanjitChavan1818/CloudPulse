@@ -1,0 +1,25 @@
+{
+  "name": "cloudpulse",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "demo-server"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test -w backend && npm test -w demo-server && node --test frontend/session.test.mjs",
+    "lint": "eslint frontend backend demo-server",
+    "dev:demo": "npm run dev -w demo-server",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "start": "npm start -w backend"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "eslint": "^9.39.5",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.76.0"
+  }
+}
