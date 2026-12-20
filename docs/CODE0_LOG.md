@@ -4,17 +4,69 @@ Phase entries preserve the tools and evidence recorded at the time. Codex Deskto
 
 ## Independent CodeZero review
 
-**Pending.** No completed CodeZero activities are claimed. Record genuine sessions separately for authentication security, SSRF and monitoring security, incident lifecycle, test coverage and code quality. Copy this template for each activity. Remove personal data and secrets before publication.
+These five records come from the developer’s assessment notes. Original prompt text was unavailable. The phase entries below preserve earlier status and standalone Codex work.
 
-| Field | Evidence to record |
-| --- | --- |
-| Task | Scope, reviewer, tool and date |
-| Prompt | Actual sanitized prompt |
-| AI response | Faithful summary or approved excerpt |
-| Suggested changes | Specific recommendations and affected files |
-| Accepted or rejected suggestions | Decision and reason for each recommendation |
-| Independent verification | Commands, observations, expected and actual results |
-| Final outcome | Changes made, unresolved risks and follow-up |
+### Activity 1 — Architecture review
+
+- **Objective.** Assess the design’s fit for the assessment.
+- **Prompt (reconstructed summary).** Review component boundaries, persistence, scheduling and scaling options without editing files.
+- **AI findings.** The MERN modular monolith separates React, Express, monitoring and MongoDB clearly. Transactional persistence supports consistent results. The scheduler shares the API process. Fairness, operational visibility and duplicated frontend API handling warrant attention.
+- **Accepted.** Keep the architecture and prioritize scheduler visibility and fairness in future work.
+- **Deferred.** Separate workers, Redis and distributed queues need workload evidence to justify the operational cost.
+- **Independent verification.** No separate architecture validation or load study was recorded.
+- **Code changes.** None. Read-only review.
+- **Outcome and limits.** The design fits the assessment. Larger-scale capacity remains unmeasured.
+
+### Activity 2 — Security review
+
+- **Objective.** Evaluate authentication, owner isolation and outbound safety.
+- **Prompt (reconstructed summary).** Inspect access controls, public URL checks, browser origins and rate limits. Identify deployment risks.
+- **AI findings.** The API uses 15-minute HS256 JWTs, bcrypt cost 12, owner-scoped queries, restrictive CORS and process-local rate limits. SSRF controls validate DNS answers, pin addresses and recheck redirects. Logout leaves issued tokens valid until expiry. Registration can disclose an existing email.
+- **Accepted.** Retain these controls. Verify reverse-proxy client attribution and enforce infrastructure-level outbound restrictions before wider use.
+- **Deferred.** Distributed limits address multi-instance operation. Server-side revocation and email verification would expand the assessment’s session and account workflows.
+- **Independent verification.** The developer configured a regenerated JWT secret, restricted Atlas network access, set the production frontend origin and manually verified live authentication and API communication.
+- **Code changes.** None. The developer handled configuration separately.
+- **Outcome and limits.** Hardening work remains. CodeZero performed no penetration testing or secret inspection.
+
+### Activity 3 — Monitoring engine review
+
+- **Objective.** Assess scheduling, result integrity and recovery.
+- **Prompt (reconstructed summary).** Trace initial, manual and five-minute automatic checks through classification, concurrency controls, persistence, database recovery and graceful shutdown.
+- **AI findings.** Checks share a ten-second deadline. A 2xx within 2,000 ms is ONLINE and a slower 2xx is DEGRADED. HTTP failures and timeouts are OFFLINE. Default process capacity is eight checks, with two per owner and one per service. Atomic MongoDB leases, duplicate-write prevention and revision checks protect results. Candidate selection can briefly leave slots idle.
+- **Accepted.** Keep the monitoring and transaction logic. Track scheduler fairness, a monitoring heartbeat and database operation deadlines as improvements.
+- **Deferred.** These changes need separate scheduling and failure testing. Always-running hosting falls outside the free assessment setup.
+- **Independent verification.** The developer previously tested ONLINE, OFFLINE, DEGRADED, timeouts, manual and automatic checks, and database connection recovery.
+- **Code changes.** None. Read-only review.
+- **Outcome and limits.** Concurrency limits are process-local. Persistence safeguards cannot guarantee exactly-once external HTTP execution. Database outages and Render sleep can leave gaps. API health alone cannot show scheduler progress.
+
+### Activity 4 — Incident and analytics review
+
+- **Objective.** Check incident transitions and sampled metrics.
+- **Prompt (reconstructed summary).** Review incident creation, duplicate prevention, automatic recovery, reporting windows and aggregations. Check formulas with examples.
+- **AI findings.** Repeated failures keep one incident open until a successful observation. The lifecycle and formulas match requirements. Missing and security-blocked observations are excluded from sampled uptime.
+- **Accepted.** Keep the formulas and incident behavior.
+- **Deferred.** Coverage statistics, clearer separate blocked counts and endpoint revision history require additional reporting work. Real MongoDB tests need an isolated transaction-capable database.
+- **Independent verification.** The recorded examples can be checked by hand. No separate developer database validation was reported for this activity.
+  - 80 ONLINE, 10 DEGRADED and 10 valid OFFLINE give (80 + 10) / 100 × 100 = **90%** sampled uptime.
+  - Successful responses average (200 + 400 + 2,400) / 3 = **1,000 ms**.
+  - Opening at 10:05 and resolving at 10:20 gives **15 minutes** estimated duration.
+- **Code changes.** None. CodeZero ran no queries or automated tests during this review.
+- **Outcome and limits.** Duration can include pauses and monitoring gaps. A reporting window can combine observations from different endpoint revisions.
+
+### Activity 5 — Testing and code quality review
+
+- **Objective.** Check the existing suite, static checks and production build.
+- **Prompt (reconstructed summary).** Run workspace quality checks, investigate build failures and identify gaps in test evidence.
+- **AI findings.** CodeZero passed 53/53 backend, 3/3 frontend and 3/3 demo tests (**59/59**), TypeScript typechecking and ESLint. Filesystem restrictions blocked the standard build with `EPERM` and `TS5033`. Elevated execution encountered a process setup error.
+- **Accepted.** Use backend and demo compilation without emission and an in-memory Vite production bundle as partial checks. All passed, with 2,852 modules transformed. Verify disk output separately.
+- **Deferred.** Broader frontend tests, real MongoDB integration tests, coverage measurement and CI checks require work beyond running the existing suite.
+- **Independent verification.** The developer ran `npm.cmd run build` in normal PowerShell at `D:\CloudPulse`. All three workspaces built successfully. Vite transformed 2,852 modules and finished in 736 ms. CSS was 27.50 kB, main JavaScript 340.08 kB and reports JavaScript 445.55 kB.
+- **Code changes.** None. CodeZero ran existing checks only.
+- **Outcome and limits.** Frontend coverage is limited, no coverage percentage was measured and database doubles cannot establish real transaction or concurrency correctness.
+
+## Assessment documentation update — Codex
+
+Recorded the supplied reviews and developer verification. During README finalization, Codex inspected and embedded all 11 supplied screenshots and verified HTTP 200 from the frontend and API health endpoint. The API reported a connected database. No application tests were rerun.
 
 ## Phase 2 implementation record — Codex, 2026-12-19
 

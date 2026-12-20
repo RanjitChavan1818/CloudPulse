@@ -1,12 +1,18 @@
 # CloudPulse deployment runbook
 
-**Preparation only. No hosted instance has been verified.** These steps are for a future approved deployment. The intended use is a personal, non-commercial assessment. The budget is zero. Stop if a provider requires a purchase, paid upgrade, automatic overage billing or payment authorization. Use free provider hostnames. Do not add a paid worker, disk, static IP, custom domain or scheduled ping.
+[Live frontend](https://cloudpulse-kohl.vercel.app) · [API health](https://cloudpulse-0rg6.onrender.com/api/health) · [GitHub repository](https://github.com/RanjitChavan1818/CloudPulse)
+
+The developer restricted Atlas network access, configured a regenerated JWT secret and set the production frontend origin. CodeZero recorded 59/59 passing tests (53 backend, 3 frontend, 3 demo), plus passing typechecking and ESLint. Write restrictions blocked its standard build. The developer independently built all three workspaces in PowerShell and manually verified live authentication and API communication. See the [five activities](CODE0_LOG.md#independent-codezero-review) and [test report](TEST_REPORT.md).
+
+Render Free can sleep, interrupt scheduled checks and delay the first response. API health alone cannot establish scheduler progress. Verify proxy attribution and infrastructure-level outbound restrictions before wider use.
+
+The following steps cover reproducing the personal, non-commercial assessment deployment. Keep the budget at zero. Stop if a provider requires a purchase, paid upgrade, automatic overage billing or payment authorization. Use free provider hostnames. Do not add a paid worker, disk, static IP, custom domain or scheduled ping.
 
 [Release checklist](TEST_REPORT.md#release-checklist) · [Architecture](DIAGRAMS.md#deployment-topology) · [API contracts](API_DOCUMENTATION.md)
 
 ## 1. Publish the reviewed repository to GitHub
 
-The current local branch is `master`. The repository has no configured remote at review time. Most files are untracked. A GitHub import cannot see uncommitted local files. Use an eligible personal GitHub repository and check [Vercel Git restrictions](https://vercel.com/docs/git) before publishing. Hobby cannot deploy a private organization repository. Do not change visibility just to get around a restriction.
+For the existing repository, skip initial publication. Verify tracked files and the remote before deployment. Review [Vercel Git restrictions](https://vercel.com/docs/git) before importing another repository.
 
 After explicit authorization, create an empty repository with no generated README or additional files. Review the existing edits to AGENTS.md and the example configuration. From the repository root run these commands in PowerShell, stopping to review each stage.
 
@@ -171,5 +177,7 @@ For a bad release, stop further automatic releases. If the wrong database was se
 Recheck the origin pair, secret references, network entries and indexes. Rotate credentials if exposed. Do not assume rolling back code restores database contents. Never drop collections, remove shared access entries or delete existing records as a rollback step. Repeat section 7 before resuming.
 
 ## Local preparation evidence
+
+These checks predate the hosted assessment.
 
 Node 24.19.0 on Windows. The root install with dev dependencies and the two workspace builds were checked in a temporary copy. A test HTTPS origin was embedded in the frontend and an HTTP origin failed validation. No signing or database configuration markers were found in the checked assets. The compiled backend was exercised locally with simulated Render flags, generated settings and a deliberately unreachable loopback database. Allowed and foreign origin checks, rejection paths, disconnected health, retries and shutdown were exercised. No live Atlas, Render, Vercel or GitHub actions were taken. Provider routing, real credentials, host signal forwarding, actual TLS and database continuity remain unverified.

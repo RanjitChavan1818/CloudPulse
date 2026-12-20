@@ -16,4 +16,4 @@ CloudPulse helps a registered user detect failures of public websites and APIs a
 
 ## Operating limits
 
-The proposed deployment uses Vercel for frontend assets, Render for the API and scheduler, and Atlas for data. Deployment is pending. Free services may sleep, cold start, throttle or suspend work. A sleeping process cannot schedule checks. Gaps can hide outages and delay detection or recovery. Never backfill invented samples. Continuous monitoring requires an always-running worker and adequate quotas.
+The [assessment deployment](DEPLOYMENT.md) uses Vercel for frontend assets, Render for the API and scheduler, and Atlas for data. Free services may sleep, cold start, throttle or suspend work. A sleeping process cannot schedule checks. Gaps can hide outages and delay detection or recovery. Never backfill invented samples. Continuous monitoring requires an always-running worker and adequate quotas.

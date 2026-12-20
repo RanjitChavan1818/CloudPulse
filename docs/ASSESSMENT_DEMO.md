@@ -2,6 +2,10 @@
 
 **Opening line** — “CloudPulse checks websites and APIs, records the evidence behind each status, and tracks an outage until the same endpoint recovers. I’ll change the server response without changing its URL.”
 
+[Live frontend](https://cloudpulse-kohl.vercel.app) · [API health](https://cloudpulse-0rg6.onrender.com/api/health) · [GitHub repository](https://github.com/RanjitChavan1818/CloudPulse)
+
+Use the local setup below for controlled failures. Render Free can sleep, interrupt scheduled checks and delay the first response. API health alone cannot establish scheduler progress. See the [assessment screenshots](../README.md#screenshots).
+
 ## Prepare before the clock starts
 
 Use Node 24 and PowerShell 7. From the repository root install once with `npm ci`. Use a **new, dedicated Atlas database** with an authorized outbound IP and index permissions. Stop other local CloudPulse processes using these ports. The scheduler reads all enabled services in its database.
@@ -59,7 +63,7 @@ If work is already in progress, let it finish. Each request keeps the state it s
 
 - **Architecture** — React calls Express. MongoDB stores leases, samples and incidents. A transaction consumes the current lease and writes the outcome. A partial unique index prevents a second active incident.
 - **Security** — Owner-scoped queries, bcrypt, short-lived bearer tokens and validated outbound connections protect users. Only six exact local URLs qualify in explicit development mode. The form requires the expected Origin and a CSRF token. Production rejects the exception.
-- **Evidence** — Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` before presenting. The recorded suite passed 58 tests. Real HTTP timing was verified with isolated storage doubles. A successful Atlas ping does not prove sustained monitoring. Describe a live database demonstration as successful only after observing it.
-- **AI assistance** — Codex Desktop assisted with code, documentation and verification. Codex Computer Use checked Chrome interactions, including the control form fix. Independent CodeZero work remains pending.
+- **Evidence** — CodeZero recorded 59/59 passing tests (53 backend, 3 frontend, 3 demo), plus passing typechecking and ESLint. Write restrictions blocked its standard build. The developer independently built all three workspaces in PowerShell and manually verified live authentication and API communication. See the [test report](TEST_REPORT.md). Describe a live database demonstration as successful only after observing it.
+- **AI assistance** — Standalone Codex assisted implementation and browser checks. CodeZero completed [five activities](CODE0_LOG.md#independent-codezero-review) without changing application code.
 
 Stop the three processes with Ctrl+C and close the temporary terminals. Do not reuse the short interval or demo opt-in for production.

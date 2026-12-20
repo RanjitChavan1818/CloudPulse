@@ -169,13 +169,13 @@ erDiagram
 
 ## Deployment topology
 
-Target layout for built artifacts. No deployment is claimed. The demo process stays local. Choose one API routing option.
+The [assessment deployment](DEPLOYMENT.md) uses separate frontend and API origins. The diagram also shows the optional rewrite. The demo stays local.
 
 ```mermaid
 flowchart LR
   Browser[Browser] -->|HTTPS| Static[Static host serving frontend/dist]
   Static -->|Optional same-origin API rewrite| Server
-  Browser -->|Optional configured HTTPS API origin| Server[Always-running Node API and scheduler]
+  Browser -->|Optional configured HTTPS API origin| Server[Render Free Node API and scheduler may sleep]
   Server -->|TLS and restricted network access| Atlas[(MongoDB Atlas)]
   Server -->|Validated outbound GET| Targets[Public targets]
 ```

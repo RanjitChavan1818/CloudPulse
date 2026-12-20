@@ -6,6 +6,10 @@
 
 [Run locally](#run-locally) · [Four-minute walkthrough](docs/ASSESSMENT_DEMO.md) · [Architecture diagrams](docs/DIAGRAMS.md) · [API](docs/API_DOCUMENTATION.md) · [Test evidence](docs/TEST_REPORT.md)
 
+[Live frontend](https://cloudpulse-kohl.vercel.app) · [API health](https://cloudpulse-0rg6.onrender.com/api/health) · [GitHub repository](https://github.com/RanjitChavan1818/CloudPulse)
+
+Render Free can sleep between visits. This interrupts scheduled checks and can delay the first request during a cold start.
+
 ## Overview
 
 A single failed request tells you little about an outage. Did the endpoint stay down? Was it slow when it recovered? Did the monitor lose access to the destination?
@@ -155,21 +159,51 @@ npm audit
 git diff --check
 ```
 
-Phase 12 passed 59 tests, including a Render-specific demo rejection regression. [Phase 10 results](docs/TEST_REPORT.md) recorded **58 passing tests** across the backend (52), demo (3) and frontend (3). Typecheck, lint and build passed. The npm registry reported zero known vulnerabilities at review time. These are recorded results, not a live CI feed.
+CodeZero recorded **59/59 passing tests** (53 backend, 3 frontend, 3 demo), successful typechecking and a clean ESLint run. Write restrictions blocked its standard build. The developer independently ran `npm.cmd run build` in PowerShell and all three workspaces built successfully. See the [test report](docs/TEST_REPORT.md) for the build output and earlier runs.
 
 Chrome verified all five demo states. A real loopback probe timed out at about 10 seconds. The incident workflow used real HTTP and isolated database doubles. Durable writes and sustained Atlas reconnection still need staging verification.
 
 ## Screenshots
 
-**Pending capture.** Follow the [screenshot checklist](docs/screenshots/README.md) for actual images and redaction guidance.
+![Dashboard showing sampled uptime, response time, service health and incidents](docs/screenshots/03-dashboard.png)
 
-## Demo video
+<details>
+<summary>Landing page and sign-in</summary>
 
-**Pending recording and link.** The [four-minute assessment script](docs/ASSESSMENT_DEMO.md) covers the full incident lifecycle.
+![CloudPulse landing page](docs/screenshots/01-landing.png)
+![Sign-in form](docs/screenshots/02-login.png)
+
+</details>
+
+<details>
+<summary>Services, incidents and analytics</summary>
+
+![Monitored services with status and check controls](docs/screenshots/04-services.png)
+![Service details with latest HTTP result and latency](docs/screenshots/05-service-details.png)
+![Open and resolved incidents](docs/screenshots/06-incidents.png)
+![Analytics summary for the last 24 hours](docs/screenshots/07-analytics.png)
+
+</details>
+
+<details>
+<summary>Settings and mobile layout</summary>
+
+![Profile, theme and monitoring settings](docs/screenshots/08-settings.png)
+![Mobile dashboard with monitoring summary](docs/screenshots/09-mobile.png)
+
+</details>
+
+<details>
+<summary>Local demo controls and test results</summary>
+
+![Five response states on the local demo server](docs/screenshots/10-demo-controls.png)
+![Terminal showing backend, demo and frontend test results](docs/screenshots/11-tests.png)
+
+</details>
 
 ## Deployment guide
 
-**Deployment pending.** Follow the [zero-budget deployment runbook](docs/DEPLOYMENT.md) for Vercel Hobby, Render Free and the existing Atlas M0 cluster. Render Free can sleep, interrupting checks. Continuous scheduling requires an always-running process.
+The assessment deployment uses Vercel, Render and MongoDB Atlas. See the [deployment runbook](docs/DEPLOYMENT.md) for configuration and verification steps. Continuous scheduling requires an always-running process.
 
 1. Use a complete checkout, Node 24 and `npm ci` including build dependencies. Configure Atlas network access for the API host and use least-privilege secrets.
 2. Use a same-origin `/api` rewrite or set `VITE_API_ORIGIN` in the frontend build environment and `CLIENT_ORIGIN` to the exact HTTPS frontend origin in the API environment. Never expose database or signing secrets through frontend settings.
@@ -178,9 +212,9 @@ Chrome verified all five demo states. A real loopback probe timed out at about 1
 
 ## Known limitations and future work
 
-A sleeping host misses checks. Incident duration estimates may include monitoring gaps or pauses. Limits are process-local. Sign-out cannot revoke an already copied JWT. Independent review and sustained database failure testing remain pending.
+Incident duration estimates may include gaps or pauses. Limits are process-local. Sign-out cannot revoke a copied JWT. API health reports database connectivity but cannot confirm scheduled checks are running.
 
-Potential future work includes shared rate limiting, session revocation and optional alerts. These are outside the current implementation.
+Future account enhancements include password recovery, email verification and session revocation. Monitoring improvements include a scheduler heartbeat, fairer work selection and coverage reports. Shared rate limiting, real MongoDB concurrency tests, proxy verification and network-level outbound restrictions remain production hardening tasks.
 
 ## AI-assisted development
 
@@ -188,8 +222,8 @@ Codex Desktop assisted with implementation, debugging, tests and documentation. 
 
 ## CodeZero activities
 
-**Independent CodeZero activities are pending.** Use the [review record](docs/CODE0_LOG.md#independent-codezero-review) for genuine prompts, recommendations, decisions and verification.
+CodeZero reviewed architecture, security, monitoring, incidents and analytics, then ran the existing quality checks. Its reviews supported keeping the transactional design and highlighted a practical gap in the health endpoint. A responsive API can coexist with stalled monitoring. The [five activity records](docs/CODE0_LOG.md#independent-codezero-review) document decisions and independent verification. CodeZero made no application changes.
 
 ## Author
 
-**Pending author confirmation** — name, role and public profile link.
+**Ranjit Netaji Chavan** · [GitHub profile](https://github.com/RanjitChavan1818)
